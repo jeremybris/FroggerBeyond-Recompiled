@@ -160,6 +160,10 @@ std::filesystem::path SettingsFile();   // --config, or GameInfo::settings besid
 //   --version, --describe-settings: one line, or the settings as JSON, on stdout; then exit 0
 struct CommandLine {
     std::filesystem::path game, config, textures, log, saves, shader_cache, screenshots;
+    // --data <folder>, or the RECOMPLAUNCHER_DATA environment variable: one folder for everything the game writes
+    // (settings, saves, logs, crash dumps, the shader cache, screenshots), in place of the exe's folder. An option
+    // above still wins for its own file. Without either nothing changes.
+    std::filesystem::path data;
     bool no_dialogs = false, version = false, describe = false;
     bool any_release = false;  // --any-release: start another release of the game without asking (the launcher asked)
     bool launcher = false;     // --launcher: started by Athelas, which can be gone back to (the menu offers it)

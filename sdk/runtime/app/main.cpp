@@ -447,8 +447,20 @@ const CommandLine& Args() {
         wchar_t** v = CommandLineToArgvW(GetCommandLineW(), &n);
         for (int i = 1; v && i < n; i++) {
             std::wstring a = v[i];
-            auto next = [&]() -> std::filesystem::path { return i + 1 < n ? std::filesystem::path(v[++i]) : std::filesystem::path(); };
+            // --game=<path> as well as --game <path>: a launcher leaves a whole argument out when it has no value
+            std::wstring inl;
+            bool has_inl = false;
+            if (size_t eq = a.find(L'='); a.rfind(L"--", 0) == 0 && eq != std::wstring::npos) {
+                inl = a.substr(eq + 1);
+                a.resize(eq);
+                has_inl = true;
+            }
+            auto next = [&]() -> std::filesystem::path {
+                if (has_inl) return std::filesystem::path(inl);
+                return i + 1 < n ? std::filesystem::path(v[++i]) : std::filesystem::path();
+            };
             if (a == L"--game") c.game = next();
+            else if (a == L"--data") c.data = next();
             else if (a == L"--config") c.config = next();
             else if (a == L"--textures") c.textures = next();
             else if (a == L"--log") c.log = next();
@@ -463,10 +475,22 @@ const CommandLine& Args() {
             else if (a == L"--describe-settings") c.describe = true;
         }
         if (v) LocalFree(v);
+        if (c.data.empty())
+            if (const wchar_t* env = _wgetenv(L"RECOMPLAUNCHER_DATA"); env && *env) c.data = env;
         // relative paths are taken from where the launcher started us, before anything changes the directory
         std::error_code ec;
-        for (auto* p : {&c.game, &c.config, &c.textures, &c.log, &c.saves, &c.shader_cache, &c.screenshots})
+        for (auto* p : {&c.game, &c.config, &c.textures, &c.log, &c.saves, &c.shader_cache, &c.screenshots, &c.data})
             if (!p->empty()) *p = std::filesystem::absolute(*p, ec);
+        // one data folder: each kind of file the game writes goes to its place in it, through the option it already
+        // had. The cache is under cache\, which a launcher's save backups leave out.
+        if (!c.data.empty()) {
+            std::filesystem::create_directories(c.data, ec);
+            if (c.config.empty()) c.config = c.data / kGame.settings;
+            if (c.log.empty()) c.log = c.data / "logs" / (std::string(kGame.log) + ".log");
+            if (c.saves.empty()) c.saves = c.data / "hdd";
+            if (c.shader_cache.empty()) c.shader_cache = c.data / "cache" / "shadercache";
+            if (c.screenshots.empty()) c.screenshots = c.data / "Screenshots";
+        }
         return c;
     }();
     return c;
