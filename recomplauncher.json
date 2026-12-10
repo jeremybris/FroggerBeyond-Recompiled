@@ -1,0 +1,560 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Frogger Beyond",
+  "repo": "jeremybris/FroggerBeyond-Recompiled",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your copy of Frogger Beyond for the original Xbox (USA): its disc image (.iso), or its extracted folder with default.xbe.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ],
+      "check": {
+        "file": "default.xbe",
+        "xdvdfs": "default.xbe"
+      },
+      "dumps": [
+        {
+          "name": "USA",
+          "size": 7825162240,
+          "crc32": "1cfdc3d0"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "FroggerBeyond.exe"
+    ],
+    "args": [
+      "--game={input:game}",
+      "--no-dialogs"
+    ]
+  },
+  "saves": [
+    "{data}/hdd/E/UDATA",
+    "{data}/hdd/E/TDATA",
+    "{data}/settings.toml"
+  ],
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [
+        {
+          "path": "{data}/settings.toml"
+        }
+      ]
+    }
+  ],
+  "folders": {
+    "saves": [
+      {
+        "path": "{data}/hdd/E"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "screenshots": [
+      {
+        "path": "{data}/Screenshots"
+      }
+    ]
+  },
+  "exit_codes": {
+    "2": "It couldn't find your copy of the game. Pick it again on the game's page.",
+    "3": "Your copy is another release of Frogger Beyond. This port needs the USA release.",
+    "4": "Your graphics card or its driver can't run the game's renderer. Update the driver, or try the Vulkan renderer in the settings.",
+    "5": "The settings file couldn't be read. Open the saves and settings on the game's page and remove settings.toml to start fresh.",
+    "6": "The graphics driver stopped or reset while playing. Start the game again."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "d3d12": "11_0"
+      }
+    }
+  },
+  "settings": [
+    {
+      "id": "display_mode",
+      "label": "Display mode",
+      "group": "Display",
+      "help": "Borderless fills the screen and switches apps quickly. Fullscreen takes the screen for the game alone.",
+      "choices": [
+        {
+          "label": "Borderless",
+          "set": {
+            "display/mode": "\"borderless\""
+          }
+        },
+        {
+          "label": "Fullscreen",
+          "set": {
+            "display/mode": "\"fullscreen\""
+          }
+        },
+        {
+          "label": "Windowed",
+          "set": {
+            "display/mode": "\"windowed\""
+          }
+        }
+      ],
+      "defaults": {
+        "display/mode": "\"borderless\""
+      }
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "group": "Display",
+      "help": "The size of the window or of the fullscreen picture. Desktop uses your screen's own.",
+      "choices": [
+        {
+          "label": "Desktop",
+          "set": {
+            "display/width": "0",
+            "display/height": "0"
+          }
+        },
+        {
+          "label": "1280 x 720",
+          "set": {
+            "display/width": "1280",
+            "display/height": "720"
+          }
+        },
+        {
+          "label": "1920 x 1080",
+          "set": {
+            "display/width": "1920",
+            "display/height": "1080"
+          }
+        },
+        {
+          "label": "2560 x 1440",
+          "set": {
+            "display/width": "2560",
+            "display/height": "1440"
+          }
+        },
+        {
+          "label": "3840 x 2160",
+          "set": {
+            "display/width": "3840",
+            "display/height": "2160"
+          }
+        }
+      ],
+      "defaults": {
+        "display/width": "0",
+        "display/height": "0"
+      }
+    },
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "group": "Display",
+      "help": "Widescreen draws more of the level at the sides. Standard is the console's own 4:3 picture.",
+      "choices": [
+        {
+          "label": "Standard 4:3",
+          "set": {
+            "graphics/widescreen": "false"
+          }
+        },
+        {
+          "label": "Widescreen 16:9",
+          "set": {
+            "graphics/widescreen": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/widescreen": "false"
+      }
+    },
+    {
+      "id": "vsync",
+      "label": "V-Sync",
+      "group": "Display",
+      "help": "Stops tearing by showing whole frames only.",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "display/vsync": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "display/vsync": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "display/vsync": "true"
+      }
+    },
+    {
+      "id": "show_fps",
+      "label": "Show frame rate",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "display/show_fps": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "display/show_fps": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "display/show_fps": "false"
+      }
+    },
+    {
+      "id": "render",
+      "label": "Render resolution",
+      "group": "Graphics",
+      "help": "What the game draws at, as a share of the resolution. Above 100% is sharper and needs a faster graphics card.",
+      "choices": [
+        {
+          "label": "100%",
+          "set": {
+            "display/render_percent": "\"100\""
+          }
+        },
+        {
+          "label": "50%",
+          "set": {
+            "display/render_percent": "\"50\""
+          }
+        },
+        {
+          "label": "75%",
+          "set": {
+            "display/render_percent": "\"75\""
+          }
+        },
+        {
+          "label": "125%",
+          "set": {
+            "display/render_percent": "\"125\""
+          }
+        },
+        {
+          "label": "150%",
+          "set": {
+            "display/render_percent": "\"150\""
+          }
+        },
+        {
+          "label": "200%",
+          "set": {
+            "display/render_percent": "\"200\""
+          }
+        },
+        {
+          "label": "250%",
+          "set": {
+            "display/render_percent": "\"250\""
+          }
+        },
+        {
+          "label": "300%",
+          "set": {
+            "display/render_percent": "\"300\""
+          }
+        }
+      ],
+      "defaults": {
+        "display/render_percent": "\"100\""
+      }
+    },
+    {
+      "id": "fps",
+      "label": "Frame rate cap",
+      "group": "Graphics",
+      "help": "60 is the console's own. Above 60 looks smoother; the game was made for 60, so an effect may still behave a little differently there.",
+      "choices": [
+        {
+          "label": "60 (original)",
+          "set": {
+            "graphics/fps_cap": "\"60\""
+          }
+        },
+        {
+          "label": "30",
+          "set": {
+            "graphics/fps_cap": "\"30\""
+          }
+        },
+        {
+          "label": "90",
+          "set": {
+            "graphics/fps_cap": "\"90\""
+          }
+        },
+        {
+          "label": "120",
+          "set": {
+            "graphics/fps_cap": "\"120\""
+          }
+        },
+        {
+          "label": "144",
+          "set": {
+            "graphics/fps_cap": "\"144\""
+          }
+        },
+        {
+          "label": "165",
+          "set": {
+            "graphics/fps_cap": "\"165\""
+          }
+        },
+        {
+          "label": "240",
+          "set": {
+            "graphics/fps_cap": "\"240\""
+          }
+        },
+        {
+          "label": "Unlimited",
+          "set": {
+            "graphics/fps_cap": "\"0\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/fps_cap": "\"60\""
+      }
+    },
+    {
+      "id": "aa",
+      "label": "Anti-aliasing",
+      "group": "Graphics",
+      "help": "Smooths jagged edges. Higher needs a faster graphics card.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "graphics/anti_aliasing": "\"0\""
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "graphics/anti_aliasing": "\"2\""
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "graphics/anti_aliasing": "\"4\""
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "graphics/anti_aliasing": "\"8\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/anti_aliasing": "\"0\""
+      }
+    },
+    {
+      "id": "aniso",
+      "label": "Texture filtering",
+      "group": "Graphics",
+      "help": "Sharper textures on ground seen at an angle.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "graphics/anisotropic_filtering": "\"0\""
+          }
+        },
+        {
+          "label": "2x",
+          "set": {
+            "graphics/anisotropic_filtering": "\"2\""
+          }
+        },
+        {
+          "label": "4x",
+          "set": {
+            "graphics/anisotropic_filtering": "\"4\""
+          }
+        },
+        {
+          "label": "8x",
+          "set": {
+            "graphics/anisotropic_filtering": "\"8\""
+          }
+        },
+        {
+          "label": "16x",
+          "set": {
+            "graphics/anisotropic_filtering": "\"16\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/anisotropic_filtering": "\"0\""
+      }
+    },
+    {
+      "id": "renderer",
+      "label": "Renderer",
+      "group": "Graphics",
+      "advanced": true,
+      "help": "Direct3D 12 is recommended and the one tested most. Changes apply the next time the game starts.",
+      "choices": [
+        {
+          "label": "Direct3D 12",
+          "set": {
+            "graphics/renderer": "\"0\""
+          }
+        },
+        {
+          "label": "Vulkan",
+          "set": {
+            "graphics/renderer": "\"1\""
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/renderer": "\"0\""
+      }
+    },
+    {
+      "id": "hdr",
+      "label": "HDR output",
+      "group": "HDR",
+      "help": "Needs an HDR screen with Use HDR turned on in Windows.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "graphics/hdr": "false"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "graphics/hdr": "true"
+          }
+        }
+      ],
+      "defaults": {
+        "graphics/hdr": "false"
+      }
+    },
+    {
+      "id": "hdr_paper_white",
+      "label": "Paper white",
+      "group": "HDR",
+      "help": "How bright the ordinary picture and the menus are, in nits.",
+      "slider": {
+        "key": "graphics/hdr_paper_white",
+        "min": 80,
+        "max": 500,
+        "step": 10,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "graphics/hdr_paper_white": "200",
+        "graphics/hdr": "false"
+      },
+      "when": {
+        "graphics/hdr": "true"
+      }
+    },
+    {
+      "id": "hdr_peak",
+      "label": "Peak brightness",
+      "group": "HDR",
+      "help": "How bright the brightest highlights get, in nits. Your screen's own peak is a good value.",
+      "slider": {
+        "key": "graphics/hdr_peak",
+        "min": 400,
+        "max": 2000,
+        "step": 50,
+        "format": "%.0f"
+      },
+      "defaults": {
+        "graphics/hdr_peak": "1000",
+        "graphics/hdr": "false"
+      },
+      "when": {
+        "graphics/hdr": "true"
+      }
+    },
+    {
+      "id": "skip_intro",
+      "label": "Opening cutscene",
+      "group": "Game",
+      "help": "The story movie before the title screen.",
+      "choices": [
+        {
+          "label": "Skip it",
+          "set": {
+            "game/skip_intro": "true"
+          }
+        },
+        {
+          "label": "Play it",
+          "set": {
+            "game/skip_intro": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "game/skip_intro": "true"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "help": "The Xbox save data the game wrote.",
+      "open": "saves"
+    },
+    {
+      "id": "logs",
+      "label": "Open Logs Folder",
+      "help": "The game's log, and crash dumps if it ever crashed.",
+      "open": "logs"
+    },
+    {
+      "id": "screenshots",
+      "label": "Open Screenshots Folder",
+      "open": "screenshots"
+    }
+  ]
+}
