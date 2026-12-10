@@ -1,0 +1,353 @@
+# Recompiler input for default.xbe, written by xbe_symbols
+
+[xbe]
+path = "assets/default.xbe"
+title = 0x4B4E0013
+entry = 0x12C405
+xdk = 4831
+out = "generated/game"
+partitions = 64
+code_sections = [".text", "D3D", "D3DX", "DSOUND", "WMVDEC", "XPP", ".idata"]
+
+# extra entry points
+[functions]
+
+# functions the host replaces or calls by name, 0 where the image has none
+[symbols]
+_CIacos                                              = 0x1B5B34
+_CIasin                                              = 0x1B8190
+accept                                               = 0
+bind                                                 = 0
+BinkDoFrame                                          = 0
+BinkGetSummary                                       = 0
+BinkNextFrame                                        = 0
+BinkWait                                             = 0
+CDevice_KickOff                                      = 0x1FC7C0  # xbsymdb
+CDirectSoundStream_AddRef                            = 0x223443  # xbsymdb
+CDirectSoundStream_Discontinuity                     = 0x22353F  # xbsymdb
+CDirectSoundStream_Flush                             = 0x22358C  # xbsymdb
+CDirectSoundStream_FlushEx                           = 0x22374B  # xbsymdb
+CDirectSoundStream_GetInfo                           = 0x2234D8  # xbsymdb
+CDirectSoundStream_GetStatus                         = 0x2235D9  # xbsymdb
+CDirectSoundStream_Pause                             = 0x2236A1
+CDirectSoundStream_Process                           = 0x22362A  # xbsymdb
+CDirectSoundStream_Release                           = 0x22348A  # xbsymdb
+CDirectSoundStream_SetFilter                         = 0x223C2E  # xbsymdb
+CDirectSoundStream_SetFormat                         = 0x22554D  # xbsymdb
+CDirectSoundStream_SetFrequency                      = 0x22559F
+CDirectSoundStream_SetHeadroom                       = 0x223C80
+CDirectSoundStream_SetI3DL2Source                    = 0x225AFC  # xbsymdb
+CDirectSoundStream_SetMaxDistance                    = 0x2257B4  # xbsymdb
+CDirectSoundStream_SetMinDistance                    = 0x22580E  # xbsymdb
+CDirectSoundStream_SetMixBins                        = 0x223CD2  # xbsymdb
+CDirectSoundStream_SetMixBinVolumes                  = 0x223D24
+CDirectSoundStream_SetPosition                       = 0x2258BE  # xbsymdb
+CDirectSoundStream_SetVelocity                       = 0x225929  # xbsymdb
+CDirectSoundStream_SetVolume                         = 0x223B38
+closesocket                                          = 0
+connect                                              = 0
+crt_acos                                             = 0x1B5B51
+crt_asin                                             = 0x1B81AD
+crt_atan                                             = 0x1B69EB
+crt_cos                                              = 0x1B6701
+crt_log                                              = 0
+crt_log10                                            = 0
+crt_pow                                              = 0x1B6B4C
+crt_sin                                              = 0x1B6651
+crt_sqrt                                             = 0x1B5141
+crt_tan                                              = 0x1B6A8D
+D3D_BlockOnResource                                  = 0x1FCC90  # xbsymdb
+D3D_BlockOnTime                                      = 0x1FC960  # xbsymdb
+D3D_InitDefaultState                                 = 0
+D3D_InternalAddRef                                   = 0x1F5DA0
+D3D_InternalRelease                                  = 0x1F6190
+D3D_KickOffAndWaitForIdle                            = 0x1FCC70  # xbsymdb
+D3D_MakeRequestedSpace                               = 0x1FCAA0  # xbsymdb
+D3D_SetFence                                         = 0x1FC8B0  # xbsymdb
+D3DDevice_Begin                                      = 0x1F6D10  # xbsymdb
+D3DDevice_BeginPush                                  = 0x1FCD50  # xbsymdb
+D3DDevice_BlockOnFence                               = 0x1F1CF0  # xbsymdb
+D3DDevice_BlockUntilVerticalBlank                    = 0x1F1DB0  # xbsymdb
+D3DDevice_Clear                                      = 0x1F5480  # xbsymdb
+D3DDevice_CopyRects                                  = 0x1F2B40  # xbsymdb
+D3DDevice_CreatePixelShader                          = 0x201160  # xbsymdb
+D3DDevice_CreateVertexShader                         = 0x1F7300
+D3DDevice_DeletePixelShader                          = 0x2011B0  # xbsymdb
+D3DDevice_DeleteVertexShader                         = 0x1F7D00  # xbsymdb
+D3DDevice_DrawIndexedVertices                        = 0x1F6830
+D3DDevice_DrawVertices                               = 0x1F6790
+D3DDevice_DrawVerticesUP                             = 0x1F64F0  # xbsymdb
+D3DDevice_EnableOverlay                              = 0x1F5AE0
+D3DDevice_End                                        = 0x1F6D50  # xbsymdb
+D3DDevice_EndPush                                    = 0x1FC760  # xbsymdb
+D3DDevice_FlushVertexCache                           = 0x1F37F0  # xbsymdb
+D3DDevice_GetBackBuffer2                             = 0x1F2730  # xbsymdb
+D3DDevice_GetDepthStencilSurface2                    = 0x1F2E30  # xbsymdb
+D3DDevice_GetRenderTarget2                           = 0x1F2E10  # xbsymdb
+D3DDevice_GetVertexShaderFunction                    = 0x1F8330
+D3DDevice_InsertFence                                = 0x1F20A0  # xbsymdb
+D3DDevice_IsFencePending                             = 0x1FC740  # xbsymdb
+D3DDevice_LightEnable                                = 0x1F3190  # xbsymdb
+D3DDevice_LoadVertexShader                           = 0x1F7A20  # xbsymdb
+D3DDevice_MakeSpace                                  = 0x1FCC20  # xbsymdb
+D3DDevice_PersistDisplay                             = 0x1F3EC0  # xbsymdb
+D3DDevice_Release                                    = 0x1F1CA0  # xbsymdb
+D3DDevice_SelectVertexShader                         = 0x1F7AF0  # xbsymdb
+D3DDevice_SetFlickerFilter                           = 0x1F1F30  # xbsymdb
+D3DDevice_SetGammaRamp                               = 0x1F1800  # xbsymdb
+D3DDevice_SetIndices                                 = 0x1F3520  # xbsymdb
+D3DDevice_SetLight                                   = 0x1F2FB0  # xbsymdb
+D3DDevice_SetMaterial                                = 0x1F1AE0  # xbsymdb
+D3DDevice_SetPalette                                 = 0x1F3490  # xbsymdb
+D3DDevice_SetPixelShader                             = 0x201610
+D3DDevice_SetPixelShaderConstant                     = 0x201810
+D3DDevice_SetRenderState_BackFillMode                = 0x1F8FB0
+D3DDevice_SetRenderState_CullMode                    = 0x1F8C40
+D3DDevice_SetRenderState_DoNotCullUncompressed       = 0x1FA0B0  # xbsymdb
+D3DDevice_SetRenderState_Dxt1NoiseEnable             = 0x1F8E00  # xbsymdb
+D3DDevice_SetRenderState_EdgeAntiAlias               = 0x1F8B70
+D3DDevice_SetRenderState_FillMode                    = 0x1F8F60
+D3DDevice_SetRenderState_FogColor                    = 0x1F8BF0
+D3DDevice_SetRenderState_FrontFace                   = 0x1F8CB0
+D3DDevice_SetRenderState_LineWidth                   = 0x1F8D90
+D3DDevice_SetRenderState_LogicOp                     = 0x1F8F00
+D3DDevice_SetRenderState_MultiSampleAntiAlias        = 0x1FA150  # xbsymdb
+D3DDevice_SetRenderState_MultiSampleMask             = 0x1FA1D0
+D3DDevice_SetRenderState_MultiSampleMode             = 0x1FA0D0  # xbsymdb
+D3DDevice_SetRenderState_MultiSampleRenderTargetMode = 0x1FA110  # xbsymdb
+D3DDevice_SetRenderState_NormalizeNormals            = 0x1F8CF0
+D3DDevice_SetRenderState_OcclusionCullEnable         = 0x1F9F90  # xbsymdb
+D3DDevice_SetRenderState_PSTextureModes              = 0x1F85A0  # xbsymdb
+D3DDevice_SetRenderState_RopZCmpAlwaysRead           = 0x1FA070  # xbsymdb
+D3DDevice_SetRenderState_RopZRead                    = 0x1FA090  # xbsymdb
+D3DDevice_SetRenderState_SampleAlpha                 = 0x1FA220
+D3DDevice_SetRenderState_ShadowFunc                  = 0x1F8BB0
+D3DDevice_SetRenderState_Simple                      = 0x1F85D0
+D3DDevice_SetRenderState_StencilCullEnable           = 0x1FA000  # xbsymdb
+D3DDevice_SetRenderState_StencilEnable               = 0x1F9E60  # xbsymdb
+D3DDevice_SetRenderState_StencilFail                 = 0x1F9EF0
+D3DDevice_SetRenderState_TextureFactor               = 0x1F8D30  # xbsymdb
+D3DDevice_SetRenderState_TwoSidedLighting            = 0x1F9010  # xbsymdb
+D3DDevice_SetRenderState_VertexBlend                 = 0x1F9080
+D3DDevice_SetRenderState_YuvEnable                   = 0x1F9F60  # xbsymdb
+D3DDevice_SetRenderState_ZEnable                     = 0x1F9DD0  # xbsymdb
+D3DDevice_SetRenderStateNotInline                    = 0x1F8600
+D3DDevice_SetRenderTarget                            = 0x1F17E0  # xbsymdb
+D3DDevice_SetScissors                                = 0x1F3D20  # xbsymdb
+D3DDevice_SetScreenSpaceOffset                       = 0x1F4040  # xbsymdb
+D3DDevice_SetShaderConstantMode                      = 0x1F7BC0
+D3DDevice_SetSoftDisplayFilter                       = 0x1F1F80  # xbsymdb
+D3DDevice_SetStreamSource                            = 0x1F78F0
+D3DDevice_SetTexture                                 = 0x1F32B0
+D3DDevice_SetTextureStageStateNotInline              = 0x1F92E0  # xbsymdb
+D3DDevice_SetTextureState_BorderColor                = 0x1F9250
+D3DDevice_SetTextureState_BumpEnv                    = 0x1F91E0  # xbsymdb
+D3DDevice_SetTextureState_ColorKeyColor              = 0x1F9290
+D3DDevice_SetTextureState_TexCoordIndex              = 0x1F90D0
+D3DDevice_SetTile                                    = 0x1F3B00  # xbsymdb
+D3DDevice_SetTransform                               = 0x1F1920  # xbsymdb
+D3DDevice_SetVertexShader                            = 0x1F7E20  # xbsymdb
+D3DDevice_SetVertexShaderConstant1                   = 0x1F7460
+D3DDevice_SetVertexShaderConstant1Fast               = 0x1F74C0
+D3DDevice_SetVertexShaderConstant4                   = 0x1F7510
+D3DDevice_SetVertexShaderConstantNotInlineFast       = 0x1F75C0
+D3DDevice_SetViewport                                = 0x1F2E50  # xbsymdb
+D3DDevice_Swap                                       = 0x1F4EE0  # xbsymdb
+D3DDevice_SwitchTexture                              = 0x1F1C30
+D3DResource_BlockUntilNotBusy                        = 0x1F5FE0  # xbsymdb
+D3DResource_IsBusy                                   = 0x1F5F00
+Direct3D_CreateDevice                                = 0x1F16C0  # xbsymdb
+DirectSoundCreate                                    = 0x226EB8  # xbsymdb
+DirectSoundCreateBuffer                              = 0x226EFF  # xbsymdb
+DirectSoundCreateStream                              = 0x226F56  # xbsymdb
+DirectSoundDoWork                                    = 0x2241D7
+DirectSoundUseFullHRTF                               = 0x222653  # xbsymdb
+DirectSoundUseLightHRTF                              = 0x22267B  # xbsymdb
+getsockname                                          = 0
+getsockopt                                           = 0
+IDirectSound_CommitDeferredSettings                  = 0x225B6E  # xbsymdb
+IDirectSound_CommitEffectData                        = 0x223E54  # xbsymdb
+IDirectSound_CreateSoundBuffer                       = 0x226CFE
+IDirectSound_DownloadEffectsImage                    = 0x223DDC  # xbsymdb
+IDirectSound_EnableHeadphones                        = 0x225B52  # xbsymdb
+IDirectSound_GetEffectData                           = 0x223E03  # xbsymdb
+IDirectSound_GetOutputLevels                         = 0x223EA8  # xbsymdb
+IDirectSound_GetSpeakerConfig                        = 0x223DC0  # xbsymdb
+IDirectSound_Release                                 = 0x2225CB
+IDirectSound_SetDistanceFactor                       = 0x22687F  # xbsymdb
+IDirectSound_SetDopplerFactor                        = 0x2268A3  # xbsymdb
+IDirectSound_SetEffectData                           = 0x223E2A
+IDirectSound_SetI3DL2Listener                        = 0x22699F  # xbsymdb
+IDirectSound_SetMixBinHeadroom                       = 0x223E6C  # xbsymdb
+IDirectSound_SetOrientation                          = 0x2268C7  # xbsymdb
+IDirectSound_SetPosition                             = 0x226911  # xbsymdb
+IDirectSound_SetRolloffFactor                        = 0x226946  # xbsymdb
+IDirectSound_SetVelocity                             = 0x22696A  # xbsymdb
+IDirectSound_SynchPlayback                           = 0x223EC8  # xbsymdb
+IDirectSoundBuffer_GetCurrentPosition                = 0x2240EE
+IDirectSoundBuffer_GetStatus                         = 0x2240D2
+IDirectSoundBuffer_Lock                              = 0x22412A  # xbsymdb
+IDirectSoundBuffer_Play                              = 0x223FEE
+IDirectSoundBuffer_Release                           = 0x222601
+IDirectSoundBuffer_SetAllParameters                  = 0x225BDA  # xbsymdb
+IDirectSoundBuffer_SetBufferData                     = 0x2269BF  # xbsymdb
+IDirectSoundBuffer_SetCurrentPosition                = 0x22410E  # xbsymdb
+IDirectSoundBuffer_SetFilter                         = 0x223F7E  # xbsymdb
+IDirectSoundBuffer_SetFormat                         = 0x225B86  # xbsymdb
+IDirectSoundBuffer_SetFrequency                      = 0x225BA2
+IDirectSoundBuffer_SetHeadroom                       = 0x223F9A
+IDirectSoundBuffer_SetI3DL2Source                    = 0x225DD5  # xbsymdb
+IDirectSoundBuffer_SetLoopRegion                     = 0x2240B2  # xbsymdb
+IDirectSoundBuffer_SetMaxDistance                    = 0x225C73  # xbsymdb
+IDirectSoundBuffer_SetMinDistance                    = 0x225C97  # xbsymdb
+IDirectSoundBuffer_SetMixBins                        = 0x223FB6  # xbsymdb
+IDirectSoundBuffer_SetMixBinVolumes                  = 0x223FD2  # xbsymdb
+IDirectSoundBuffer_SetOutputBuffer                   = 0x225BBE  # xbsymdb
+IDirectSoundBuffer_SetPlayRegion                     = 0x225DF5  # xbsymdb
+IDirectSoundBuffer_SetPosition                       = 0x225CDB  # xbsymdb
+IDirectSoundBuffer_SetRolloffCurve                   = 0x225DB1  # xbsymdb
+IDirectSoundBuffer_SetVelocity                       = 0x225D10  # xbsymdb
+IDirectSoundBuffer_SetVolume                         = 0x223F0E
+IDirectSoundBuffer_Stop                              = 0x224036
+IDirectSoundBuffer_StopEx                            = 0x22404E  # xbsymdb
+IDirectSoundBuffer_Unlock                            = 0x2225E1
+IDirectSoundStream_SetEG                             = 0x224189  # xbsymdb
+ioctlsocket                                          = 0
+listen                                               = 0
+Lock2DSurface                                        = 0x1FD730  # xbsymdb
+recv                                                 = 0
+recvfrom                                             = 0
+select                                               = 0
+send                                                 = 0
+sendto                                               = 0
+setsockopt                                           = 0
+shutdown                                             = 0
+socket                                               = 0
+WSACancelOverlappedIO                                = 0
+WSAGetLastError                                      = 0
+WSAGetOverlappedResult                               = 0
+WSARecv                                              = 0
+WSARecvFrom                                          = 0
+WSASend                                              = 0
+WSASendTo                                            = 0
+WSAStartup                                           = 0
+XAudioDownloadEffectsImage                           = 0x224200
+XInitDevices                                         = 0x2AAE13  # xbsymdb
+XInputClose                                          = 0x2ACCA1  # xbsymdb
+XInputGetState                                       = 0x2ACE8B
+XInputOpen                                           = 0x2ACC4B  # xbsymdb
+XInputSetState                                       = 0x2ACEF7
+XLaunchNewImageA                                     = 0x128956  # xbsymdb
+XMountUtilityDrive                                   = 0x1298AB
+XNetCreateKey                                        = 0
+XNetDnsLookup                                        = 0
+XNetDnsRelease                                       = 0
+XNetGetEthernetLinkStatus                            = 0
+XNetGetTitleXnAddr                                   = 0
+XNetInAddrToXnAddr                                   = 0
+XNetRandom                                           = 0
+XNetRegisterKey                                      = 0
+XNetStartup                                          = 0
+XNetUnregisterKey                                    = 0
+XNetXnAddrToInAddr                                   = 0
+XOnlineCleanup                                       = 0
+XOnlineStartup                                       = 0
+D3DDevice_Reset = 0x1F2680  # manual
+IDirectSound_AddRef = 0x2225B5  # manual
+D3DDevice_UpdateOverlay = 0x1F5960  # manual
+D3DDevice_LoadVertexShaderProgram = 0x1F7A80  # manual
+IDirectSoundBuffer_Pause = 0x224072  # manual
+IDirectSound_GetTime = 0x223E8C  # manual
+CDirectSoundStream_SetEG = 0x223BDC  # xbsymdb (a name the SDK knows)
+CDirectSoundStream_SetLFO = 0x223B8A  # xbsymdb (a name the SDK knows)
+CDirectSoundStream_SetOutputBuffer = 0x2255F1  # xbsymdb (a name the SDK knows)
+CDirectSoundStream_SetPitch = 0x223AE6  # xbsymdb (a name the SDK knows)
+D3DDevice_DrawIndexedVerticesUP = 0x1F6650  # xbsymdb (a name the SDK knows)
+D3D_CommonSetRenderTarget = 0x1F97E0  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_AddRef = 0x2225EB  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_PauseEx = 0x22408E  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_PlayEx = 0x224012  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetConeAngles = 0x225BFA  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetConeOrientation = 0x225C1E  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetConeOutsideVolume = 0x225C53  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetDistanceFactor = 0x225D45  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetDopplerFactor = 0x225D69  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetEG = 0x223F62  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetLFO = 0x223F46  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetMode = 0x225CBB  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetPitch = 0x223F2A  # xbsymdb (a name the SDK knows)
+IDirectSoundBuffer_SetRolloffFactor = 0x225D8D  # xbsymdb (a name the SDK knows)
+IDirectSound_CreateSoundStream = 0x226C23  # xbsymdb (a name the SDK knows)
+IDirectSound_SetAllParameters = 0x22685F  # xbsymdb (a name the SDK knows)
+
+[data]
+D3D_DeferredTextureState    = 0x21B220  # xbsymdb
+D3D_Device                  = 0x2182B0
+D3D_DirtyFlags              = 0x21B21C  # manual
+D3D_IndexData               = 0x21B218  # manual
+D3D_pDevice                 = 0x21B210  # xbsymdb
+D3D_RenderState             = 0x21B420  # xbsymdb
+D3D_SimpleRenderStateEncode = 0x2B94B0
+D3D_Streams                 = 0x21AF10  # xbsymdb
+DSound_StreamVtable         = 0x2C12EC
+DSound_StreamVtable2        = 0x2C12E0  # manual
+XPP_GamepadType             = 0x2A98F4  # xbsymdb
+XPP_MemoryUnitType          = 0x2A99C0  # xbsymdb
+
+# argument locations in API order for functions a link time code generated library compiled with another
+# convention: a register (eax ebx ecx edx esi edi ebp) or "stack" for the next stack slot, which the callee pops
+
+# where LTCG library functions take their arguments (XbSymbolDatabase's names), each argument in order
+[abi]
+# ---- Frogger Beyond hooks (appended to game.toml by config/make_config.sh) ----
+[[hook]]                   # XapiInitProcess 0x12CABC: failed drive authentication (0x12C9CD < 0) -> continue at 0x12CB28 instead of XapiBootToDash (0x12CB6E)
+at = 0x0012CB23
+call = "Frogger_DiscCheckFailed"
+on_true = 0x0012CB28
+
+[[hook]]                   # 0xD5B30 (Story Mode start): the intro movie S01Final.wmv (build path, new CMoviePlayer, play, delete: 0xD5BB9..0xD5C75) -> straight on to 0xD5C76
+at = 0x000D5BB9
+call = "Frogger_SkipIntroMovie"
+on_true = 0x000D5C76
+
+# ---- Options screen (COption): the Screen Adjustment entry put back, opening the recomp menu (src/game/options_menu.cpp)
+[[hook]]                   # init 0xE0360: sprite 3 keeps Screen Adjustment's rectangle (0xE0492..0xE04D0 gave it Exit's)
+at = 0x000E0492
+call = "Frogger_OptionKeepFifth"
+on_true = 0x000E04D1
+
+[[hook]]                   # render 0xE1250: the fifth label sprite drawn after the fourth
+at = 0x000E12AE
+call = "Frogger_OptionDrawFifth"
+on_true = 0x000E12AE
+
+[[hook]]                   # update 0xE06A0: up / down over five entries (0xE07B1..0xE082A wrapped at 3)
+at = 0x000E07B1
+call = "Frogger_OptionMove"
+on_true = 0x000E082B
+
+[[hook]]                   # update 0xE06A0: A / Start on Screen Adjustment (3) and Exit (4); else the game's own
+at = 0x000E08BD
+call = "Frogger_OptionAccept"
+on_true = 0x000E0914
+
+[[hook]]                   # particle step 0x4B3D0: size growth by elapsed time, not once a frame (the haze above 60 fps)
+at = 0x0004B5D9
+call = "Frogger_ParticleGrow"
+on_true = 0x0004B681
+
+[[hook]]                   # particle fade 0x4AC50: alpha steps by elapsed time (0x4AD18..0x4AD36: fade * dt * 20, cut to int)
+at = 0x0004AD18
+call = "Frogger_ParticleFadeA"
+on_true = 0x0004AD37
+
+[[hook]]                   # the same, its other branch (0x4AE3C..0x4AE69)
+at = 0x0004AE3C
+call = "Frogger_ParticleFadeB"
+on_true = 0x0004AE6A
+
+[[hook]]                   # particle colour 0x4BB70: its step for alpha and colour channels (0x4BBF3..0x4BC04: fade * dt * 20 to [ebp-8])
+at = 0x0004BBF3
+call = "Frogger_ParticleFadeC"
+on_true = 0x0004BC05
+# ---- tracing hooks, generated by tools/mktrace.py from config/trace.list ----

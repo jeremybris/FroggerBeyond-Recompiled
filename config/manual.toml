@@ -1,0 +1,12 @@
+# hand-proven XDK 4831 addresses for Frogger Beyond (USA, title 4B4E0013); applied over the merged config
+[symbols]
+D3DDevice_Reset      = 0x1F2680  # XbSymbolDatabase; the game calls it once at startup (0x190492)
+IDirectSound_AddRef  = 0x2225B5  # XbSymbolDatabase; the game's sound class calls it (0x21CDD)
+D3DDevice_UpdateOverlay = 0x1F5960  # XbSymbolDatabase; the game's movie player calls it (0x21B4D)
+D3DDevice_LoadVertexShaderProgram = 0x1F7A80  # XbSymbolDatabase; RenderWare's skinning loads its programs with it
+IDirectSoundBuffer_Pause = 0x224072  # XbSymbolDatabase; the game pauses its voices with it (0x114A97)
+IDirectSound_GetTime = 0x223E8C  # XbSymbolDatabase; called from the game's sound code
+[data]
+D3D_DirtyFlags       = 0x21B21C  # D3DDevice_SetTexture 0x1F32B0 ors 0x4800 into it (0x1F3337..0x1F333D)
+D3D_IndexData        = 0x21B218  # D3DDevice_SetIndices 0x1F3520 stores the index data (0x1F3539)
+DSound_StreamVtable2 = 0x2C12E0  # CDirectSoundStream constructor 0x2267A2 stores it at +4 (Vtable 0x2C12EC at +0)

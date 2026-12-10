@@ -1,0 +1,2 @@
+# bring-up tracing: one guest address per line (a function entry or any instruction); tools/mktrace.py turns the list
+# into config/trace.toml hooks and src/game/trace_gen.cpp. Empty list = no tracing.

@@ -1,0 +1,51 @@
+# ---- Frogger Beyond hooks (appended to game.toml by config/make_config.sh) ----
+[[hook]]                   # XapiInitProcess 0x12CABC: failed drive authentication (0x12C9CD < 0) -> continue at 0x12CB28 instead of XapiBootToDash (0x12CB6E)
+at = 0x0012CB23
+call = "Frogger_DiscCheckFailed"
+on_true = 0x0012CB28
+
+[[hook]]                   # 0xD5B30 (Story Mode start): the intro movie S01Final.wmv (build path, new CMoviePlayer, play, delete: 0xD5BB9..0xD5C75) -> straight on to 0xD5C76
+at = 0x000D5BB9
+call = "Frogger_SkipIntroMovie"
+on_true = 0x000D5C76
+
+# ---- Options screen (COption): the Screen Adjustment entry put back, opening the recomp menu (src/game/options_menu.cpp)
+[[hook]]                   # init 0xE0360: sprite 3 keeps Screen Adjustment's rectangle (0xE0492..0xE04D0 gave it Exit's)
+at = 0x000E0492
+call = "Frogger_OptionKeepFifth"
+on_true = 0x000E04D1
+
+[[hook]]                   # render 0xE1250: the fifth label sprite drawn after the fourth
+at = 0x000E12AE
+call = "Frogger_OptionDrawFifth"
+on_true = 0x000E12AE
+
+[[hook]]                   # update 0xE06A0: up / down over five entries (0xE07B1..0xE082A wrapped at 3)
+at = 0x000E07B1
+call = "Frogger_OptionMove"
+on_true = 0x000E082B
+
+[[hook]]                   # update 0xE06A0: A / Start on Screen Adjustment (3) and Exit (4); else the game's own
+at = 0x000E08BD
+call = "Frogger_OptionAccept"
+on_true = 0x000E0914
+
+[[hook]]                   # particle step 0x4B3D0: size growth by elapsed time, not once a frame (the haze above 60 fps)
+at = 0x0004B5D9
+call = "Frogger_ParticleGrow"
+on_true = 0x0004B681
+
+[[hook]]                   # particle fade 0x4AC50: alpha steps by elapsed time (0x4AD18..0x4AD36: fade * dt * 20, cut to int)
+at = 0x0004AD18
+call = "Frogger_ParticleFadeA"
+on_true = 0x0004AD37
+
+[[hook]]                   # the same, its other branch (0x4AE3C..0x4AE69)
+at = 0x0004AE3C
+call = "Frogger_ParticleFadeB"
+on_true = 0x0004AE6A
+
+[[hook]]                   # particle colour 0x4BB70: its step for alpha and colour channels (0x4BBF3..0x4BC04: fade * dt * 20 to [ebp-8])
+at = 0x0004BBF3
+call = "Frogger_ParticleFadeC"
+on_true = 0x0004BC05
