@@ -7,7 +7,7 @@ An unofficial native PC port of the original Xbox version of Frogger Beyond, mad
 This port was created using the [Xbox XBE Recomp](https://github.com/TGP482/XboxXBE-Recomp) tool. A copy of its SDK, with this port's changes, is in `sdk`.
 
 > [!NOTE]
-> This project does not include any game assets or game code. You must provide the files from your own legally acquired copy of the game to build and play.
+> This project does not include any game assets: no disc image, no extracted files, and none of the game's data. You must provide the files from your own legally acquired copy of the game to play. The source here has none of the game's code either; the release's program is the port built from that copy's code, and does nothing without the copy.
 
 ## How to play
 
@@ -18,7 +18,7 @@ You need your own copy of the original Xbox game (USA release): its disc image (
 
 Recomp settings are also in the game's own Options menu, under Recomp Settings, and in `settings.toml`.
 
-There is no release download yet: build the project first (see Building below).
+Get the zip from [Releases](https://github.com/jeremybris/FroggerBeyond-Recompiled/releases), or build the project yourself (see Building below).
 
 ### Launcher options
 
