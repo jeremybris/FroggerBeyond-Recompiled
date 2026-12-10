@@ -1,5 +1,7 @@
 # Frogger Beyond - XBE Recomp
 
+<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 An unofficial native PC port of the original Xbox version of Frogger Beyond, made by static recompilation, with extended graphics options and other enhancements.
 
 This port was created using the [Xbox XBE Recomp](https://github.com/TGP482/XboxXBE-Recomp) tool. A copy of its SDK, with this port's changes, is in `sdk`.
@@ -7,12 +9,26 @@ This port was created using the [Xbox XBE Recomp](https://github.com/TGP482/Xbox
 > [!NOTE]
 > This project does not include any game assets or game code. You must provide the files from your own legally acquired copy of the game to build and play.
 
-## Installation
+## How to play
 
-- Build the project (see Building below).
-- Put your game files in the `assets` folder beside the exe. This can be an ISO, or the extracted data files.
-- Run `FroggerBeyond.exe`.
-- Recomp settings are in the game's own Options menu, under Recomp Settings, or in `settings.toml` beside the exe.
+You need your own copy of the original Xbox game (USA release): its disc image (`.iso`), or the files extracted from it with `default.xbe` at the top.
+
+- **With RecompLauncher:** pick your copy when asked and press Play. The port's settings show on the game's page.
+- **Without it:** put your copy in the `assets` folder beside the exe and start `FroggerBeyond.exe`.
+
+Recomp settings are also in the game's own Options menu, under Recomp Settings, and in `settings.toml`.
+
+There is no release download yet: build the project first (see Building below).
+
+### Launcher options
+
+All off unless given; without them the game behaves as before.
+
+| Option | What it does |
+|---|---|
+| `--game=<path>` | The copy to play: a disc image (`.iso`) or the folder with `default.xbe`, instead of `assets`. |
+| `--data=<path>` | One folder for everything the game writes: settings, saves (`hdd`), logs, crash dumps, the shader cache (`cache`), screenshots. The `RECOMPLAUNCHER_DATA` environment variable does the same. Without either it is the exe's folder. |
+| `--no-dialogs` | Ends with an exit code instead of showing a message box when the copy is missing or is another release. |
 
 ## Features
 
@@ -68,6 +84,7 @@ Run `build.bat`. The first build recompiles the game and takes a while. The exe 
 - `sdk` - the Xbox XBE Recomp SDK (MIT), with this port's changes.
 - `textures` - the port's own menu label art and the script that makes it.
 - `tools` - small scripts used while reverse engineering.
+- `recomplauncher.json` - what RecompLauncher needs to set the game up; `release.bat <version>` puts it in the release zip.
 
 ## Credits
 
