@@ -10,6 +10,10 @@
 // drawn by textures/make_label.py); without that file the entry shows the game's own "Screen Adjustment".
 #include <cstdint>
 
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+
 #include "app/app.h"
 #include "core/log.h"
 #include "cpu/x86_context.h"
@@ -77,5 +81,15 @@ bool Frogger_OptionAccept(X86Context& ctx, uint8_t*) {
         Call(ctx, kAcceptSound);
         return true;
     }
+    return false;
+}
+
+// 0xC801C, the main menu (update 0xC7780, state 0x15): YES to its Exit question, "Are you sure you would like to
+// quit? All progress will be lost." On the console that went back to the title screen, as there was nowhere else to
+// go; here it closes the game. The menu's own fade to the title screen starts behind it and is never seen.
+bool Frogger_MainMenuQuit(X86Context&, uint8_t*) {
+    LOGI("frogger: main menu > Exit > Yes: quitting");
+    app::g_quit_code = app::kExitOk;
+    PostMessageW(static_cast<HWND>(app::Window()), WM_CLOSE, 0, 0);
     return false;
 }
