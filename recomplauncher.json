@@ -27,6 +27,11 @@
           "name": "USA",
           "size": 7825162240,
           "crc32": "1cfdc3d0"
+        },
+        {
+          "name": "USA (trimmed XISO)",
+          "size": 1630928896,
+          "crc32": "2e651707"
         }
       ]
     }
