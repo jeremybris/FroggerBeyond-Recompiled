@@ -33,7 +33,7 @@ All off unless given; without them the game behaves as before.
 ## Features
 
 ### Display
-- Any resolution, windowed or full screen, with widescreen support.
+- Any resolution, windowed or full screen, with widescreen support: more of the level at the sides, with the lives and coin counters in the corners at their normal shape.
 - **HDR** output on HDR screens, with paper white and peak brightness sliders.
 
 ### Graphics

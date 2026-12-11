@@ -4069,6 +4069,14 @@ void D3D12Backend::Draw(const State& s, uint32_t prim, uint32_t start, uint32_t 
             place_b_ = 0.0f;
         }
     }
+    if (g_fixed_place && place_a_ == 1.0f && place_b_ == 0.0f) {
+        float x0, x1, y0, y1, w0, w1;
+        if (FixedExtent(s, start, count, indices, x0, x1, y0, y1, w0, w1) &&
+            !g_fixed_place(s, x0, x1, y0, y1, w0, w1, place_a_, place_b_)) {
+            place_a_ = 1.0f;
+            place_b_ = 0.0f;
+        }
+    }
     g_perf.d_ortho += ms(t_or, DrawClock::now());
     // past the ring every upload is a buffer of its own: seconds lost on a frame that draws a whole level once
     if (CurrentFrame().used > kUploadSize - kUploadReserve) {

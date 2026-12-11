@@ -88,6 +88,14 @@ extern ProjectionHook g_projection_hook;
 // leave it. Null for none.
 using OrthoPlace = bool (*)(const State& s, float x0, float x1, float y0, float y1, float& a, float& b);
 extern OrthoPlace g_ortho_place;
+// a fixed function draw under a perspective projection, of kFixedPlaceMax vertices or fewer (a HUD drawn in front of
+// the 3D camera): given its extent on screen (x and y after the divide, -1 to 1) and its depth range (clip w), the
+// game may move it sideways, x' = a * x + b on screen. Return false to leave it. Null for none.
+using FixedPlace = bool (*)(const State& s, float x0, float x1, float y0, float y1, float w0, float w1, float& a, float& b);
+extern FixedPlace g_fixed_place;
+inline constexpr uint32_t kFixedPlaceMax = 4096;
+bool FixedExtent(const State& s, uint32_t start, uint32_t count, const uint8_t* indices, float& x0, float& x1, float& y0,
+                 float& y1, float& w0, float& w1);
 // set by game code for the frame being drawn: the share of the frame's width, centred, that is shown; the sides are
 // painted black (a full-screen menu picture held narrower than an ultrawide screen, with a 3D scene behind it that
 // would show at the sides). 1 shows it all; put back to 1 after each frame is shown.

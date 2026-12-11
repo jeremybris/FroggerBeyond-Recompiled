@@ -3921,6 +3921,14 @@ void VkBackend::Draw(const State& s, uint32_t prim, uint32_t start, uint32_t cou
             pb = 0.0f;
         }
     }
+    if (g_fixed_place && pa == 1.0f && pb == 0.0f) {
+        float x0, x1, y0, y1, w0, w1;
+        if (FixedExtent(s, start, count, indices, x0, x1, y0, y1, w0, w1) &&
+            !g_fixed_place(s, x0, x1, y0, y1, w0, w1, pa, pb)) {
+            pa = 1.0f;
+            pb = 0.0f;
+        }
+    }
     last_pa_ = pa;  // for a clear of the viewport that follows (ClearInto, #119)
     last_pb_ = pb;
     // room for the draw's constants and vertices: a full ring is finished and started over first

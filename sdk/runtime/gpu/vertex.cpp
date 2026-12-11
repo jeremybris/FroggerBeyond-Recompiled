@@ -510,6 +510,47 @@ bool OrthoExtent(const State& s, uint32_t start, uint32_t count, const uint8_t* 
     }
     return true;
 }
+FixedPlace g_fixed_place = nullptr;
+
+bool FixedExtent(const State& s, uint32_t start, uint32_t count, const uint8_t* indices, float& x0, float& x1, float& y0,
+                 float& y1, float& w0, float& w1) {
+    // as OrthoExtent: an FVF with XYZ, or a declaration without a program whose position is a FLOAT3 or FLOAT4
+    uint32_t pos = 0;
+    if (s.vs_handle & 1) {
+        if (!s.vs || !s.vs->program.empty() || s.vs->inputs[0].stream != 0) return false;
+        if (s.vs->inputs[0].type != 0x32 && s.vs->inputs[0].type != 0x42) return false;
+        pos = s.vs->inputs[0].offset;
+    } else if ((s.vs_handle & 0xE) != 2) {
+        return false;
+    }
+    if (!s.streams[0].vb || !count || count > kFixedPlaceMax) return false;
+    const float* p = s.transforms[3].data();
+    if (p[11] == 0.0f) return false;  // perspective
+    float wv[16], m[16];
+    auto mul = [](const float* a, const float* b, float* o) {
+        for (int r = 0; r < 4; r++)
+            for (int c = 0; c < 4; c++)
+                o[r * 4 + c] = a[r * 4] * b[c] + a[r * 4 + 1] * b[4 + c] + a[r * 4 + 2] * b[8 + c] + a[r * 4 + 3] * b[12 + c];
+    };
+    mul(s.transforms[256].data(), s.transforms[2].data(), wv);
+    mul(wv, p, m);
+    uint32_t stride = s.streams[0].stride;
+    uint32_t data = mem::VirtualFromPhysical(kernel::R32(s.streams[0].vb + 4));
+    x0 = y0 = w0 = 1e30f;
+    x1 = y1 = w1 = -1e30f;
+    for (uint32_t i = 0; i < count; i++) {
+        uint32_t v = indices ? uint32_t(indices[i * 2] | indices[i * 2 + 1] << 8) + s.base_vertex : start + i;
+        float q[3];
+        std::memcpy(q, kernel::HostPtr(data + v * stride + pos), 12);
+        float w = q[0] * m[3] + q[1] * m[7] + q[2] * m[11] + m[15];
+        w0 = std::min(w0, w), w1 = std::max(w1, w);
+        if (w <= 0.0f) continue;
+        float x = (q[0] * m[0] + q[1] * m[4] + q[2] * m[8] + m[12]) / w;
+        float y = (q[0] * m[1] + q[1] * m[5] + q[2] * m[9] + m[13]) / w;
+        x0 = std::min(x0, x), x1 = std::max(x1, x), y0 = std::min(y0, y), y1 = std::max(y1, y);
+    }
+    return w0 > 0.0f;
+}
 bool g_ortho_place_programs = false;
 
 bool ProgramExtent(const State& s, uint32_t start, uint32_t count, const uint8_t* indices, float& x0, float& x1, float& y0,
