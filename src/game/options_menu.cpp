@@ -9,6 +9,7 @@
 // The label reads "Recomp Settings" through a texture pack file that replaces the atlas (textures/replace/recomp-menu,
 // drawn by textures/make_label.py); without that file the entry shows the game's own "Screen Adjustment".
 #include <cstdint>
+#include <cstring>
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -89,6 +90,42 @@ bool Frogger_OptionAccept(X86Context& ctx, uint8_t*) {
 // go; here it closes the game. The menu's own fade to the title screen starts behind it and is never seen.
 bool Frogger_MainMenuQuit(X86Context&, uint8_t*) {
     LOGI("frogger: main menu > Exit > Yes: quitting");
+    app::g_quit_code = app::kExitOk;
+    PostMessageW(static_cast<HWND>(app::Window()), WM_CLOSE, 0, 0);
+    return false;
+}
+
+// ---- the pause menu's Quit: a third answer that closes the game
+//
+// The game's question box (open 0xD68E0, update 0xD6B70) has `count` answers (this + 0x1C) with the highlighted one
+// at this + 0x1D, their texts at this + 0x150 / 0x1B4 / 0x218 (YES, NO, RETRY), the question at this + 0x51, and
+// the chosen answer at this + 0x27C (0xFF until one is). Pause > Quit opens it with two answers and the question
+// at 0x2BC514, "Are you sure you would like to quit?": YES goes to the main menu. Here it gets a third.
+namespace {
+constexpr uint32_t kQuitQuestion = 0x2BC514;
+constexpr uint32_t kBoxCount = 0x1C, kBoxQuestion = 0x51, kBoxThird = 0x218, kBoxAnswer = 0x27C;
+constexpr char kDesktop[] = "QUIT TO DESKTOP";
+}  // namespace
+
+// 0xD69BC, the end of open: the quit question gets its third answer; NO stays the highlighted one
+bool Frogger_QuitBoxOpen(X86Context& ctx, uint8_t*) {
+    if (kernel::R32(ctx.ebp + 0xC) != kQuitQuestion) return false;
+    uint32_t self = kernel::R32(ctx.ebp - 4);
+    kernel::G<uint8_t>(self + kBoxCount) = 3;
+    std::memcpy(&kernel::G<char>(self + kBoxThird), kDesktop, sizeof kDesktop);
+    return false;
+}
+
+// 0xD6CD0, update, an answer was just chosen: the third one of the quit question closes the game. The box is told
+// NO, so the pause menu behind it closes the box as it does for NO.
+bool Frogger_QuitBoxAnswer(X86Context& ctx, uint8_t*) {
+    uint32_t self = kernel::R32(ctx.ebp - 4);
+    if (kernel::G<uint8_t>(self + kBoxAnswer) != 2 || kernel::G<uint8_t>(self + kBoxCount) != 3) return false;
+    if (std::strcmp(&kernel::G<char>(self + kBoxQuestion), &kernel::G<char>(kQuitQuestion)) != 0 ||
+        std::strcmp(&kernel::G<char>(self + kBoxThird), kDesktop) != 0)
+        return false;
+    kernel::G<uint8_t>(self + kBoxAnswer) = 1;
+    LOGI("frogger: pause > Quit > Quit to desktop: quitting");
     app::g_quit_code = app::kExitOk;
     PostMessageW(static_cast<HWND>(app::Window()), WM_CLOSE, 0, 0);
     return false;

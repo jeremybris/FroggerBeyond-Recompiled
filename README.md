@@ -45,7 +45,7 @@ Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 
 ### General
 - **Recomp Settings** page in the game's Options menu, styled after the game's own menus.
-- **Exit** on the main menu quits the game after its own "Are you sure?" question. The recomp menu (F10, or Back + Start) has a Quit button too, for use during a level.
+- **Exit** on the main menu quits the game after its own "Are you sure?" question. In a level, Pause > Quit has a third answer, **Quit to Desktop**, beside the game's own Yes (back to the main menu) and No.
 - **Skip opening cutscene** option.
 
 ### Miscellaneous

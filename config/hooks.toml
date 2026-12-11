@@ -55,3 +55,14 @@ on_true = 0x0004BC05
 at = 0x000C801C
 call = "Frogger_MainMenuQuit"
 on_true = 0x000C801C
+
+# ---- Pause menu: Quit's question gets a third answer, QUIT TO DESKTOP (src/game/options_menu.cpp)
+[[hook]]                   # question box open 0xD68E0, at its end
+at = 0x000D69BC
+call = "Frogger_QuitBoxOpen"
+on_true = 0x000D69BC
+
+[[hook]]                   # question box update 0xD6B70, an answer was chosen
+at = 0x000D6CD0
+call = "Frogger_QuitBoxAnswer"
+on_true = 0x000D6CD0
