@@ -44,7 +44,7 @@ All off unless given; without them the game behaves as before.
 Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 
 ### General
-- **Recomp Settings** page in the game's Options menu, styled after the game's own menus.
+- **Recomp Settings** page in the game's Options menu, styled after the game's own menus. Its **Default** button puts every setting in that menu back to how it was on a first install, after asking.
 - **Exit** on the main menu quits the game after its own "Are you sure?" question. In a level, Pause > Quit has a third answer, **Quit to Desktop**, beside the game's own Yes (back to the main menu) and No.
 - **Skip opening cutscene** option.
 

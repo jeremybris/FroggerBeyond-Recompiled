@@ -148,6 +148,8 @@ Settings& Get();
 void Load();  // a settings file that is not TOML ends the run (kExitBadSettings); a missing one is made with defaults
 void Save();
 void LogSettings();  // every setting, as the settings file has them
+// a setting back to what it was before any settings file was read (a first install); true when that changed it
+bool RestoreDefault(const cfg::Desc& d);
 std::vector<cfg::Desc> SettingsList();  // every setting the file holds, the host's and the game's
 std::filesystem::path SettingsFile();   // --config, or GameInfo::settings beside the exe
 

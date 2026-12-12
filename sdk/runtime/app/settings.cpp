@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <atomic>
 #include <fstream>
+#include <map>
 #include <sstream>
 
 #include <toml++/toml.hpp>
@@ -43,7 +44,43 @@ std::filesystem::path SettingsFile() {
     return Args().config.empty() ? ExeDir() / kGame.settings : Args().config;
 }
 
+namespace {
+// each setting as the program starts with it, before a settings file is read: the menu's Default goes back to these
+struct Initial {
+    bool flag = false;
+    uint32_t value = 0;
+    float real = 0;
+    std::string text;
+};
+std::map<std::string, Initial> g_initial;
+
+void KeepDefaults() {
+    if (!g_initial.empty()) return;
+    for (const cfg::Desc& d : SettingsList()) {
+        Initial i;
+        if (d.flag) i.flag = *d.flag;
+        if (d.value) i.value = *d.value;
+        if (d.real) i.real = *d.real;
+        if (d.text) i.text = *d.text;
+        g_initial[std::string(d.section) + "." + d.key] = i;
+    }
+}
+}  // namespace
+
+bool RestoreDefault(const cfg::Desc& d) {
+    auto it = g_initial.find(std::string(d.section) + "." + d.key);
+    if (it == g_initial.end()) return false;
+    const Initial& i = it->second;
+    bool changed = false;
+    if (d.flag && *d.flag != i.flag) *d.flag = i.flag, changed = true;
+    if (d.value && *d.value != i.value) *d.value = i.value, changed = true;
+    if (d.real && *d.real != i.real) *d.real = i.real, changed = true;
+    if (d.text && *d.text != i.text) *d.text = i.text, changed = true;
+    return changed;
+}
+
 void Load() {
+    KeepDefaults();
     // online co-op: this PC's own settings say whether to host or join; then the PCs connect and player 2 gets player
     // 1's settings and saves, which are what is read below
     static bool prepared = [] {
