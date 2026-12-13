@@ -15,7 +15,7 @@ You need your own copy of the original Xbox game (USA release): its disc image (
 
 - **With RecompLauncher:** pick your copy when asked and press Play. The port's settings show on the game's page.
 - **Without it:** put your copy in the `assets` folder beside the exe and start `FroggerBeyond.exe`.
-- **On Linux:** put your copy in the `assets` folder beside the program and run `./FroggerBeyond`. See [linux/README.md](linux/README.md).
+- **On Linux:** RecompLauncher works the same way. Without it, unpack the archive into a new folder, put your copy in the `assets` folder beside the program and run `./FroggerBeyond`. See [linux/README.md](linux/README.md).
 
 Recomp settings are also in the game's own Options menu, under Recomp Settings, and in `settings.toml`.
 

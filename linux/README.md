@@ -6,7 +6,9 @@ parts.
 
 ## Playing
 
-1. Unpack the release's `Linux-x64` archive.
+With [RecompLauncher](https://recomplauncher.com): pick your copy of the game when asked and press Play. Without it:
+
+1. Unpack the release's `Linux-x64` archive into a new folder (its files are at the top of the archive): `mkdir FroggerBeyond && tar -xzf FroggerBeyond-*-Linux-x64.tar.gz -C FroggerBeyond`.
 2. Put your copy of Frogger Beyond (USA, original Xbox) in the `assets` folder beside the program: the extracted
    files with `default.xbe`, or the disc image (`.iso`). Or name it when starting: `./FroggerBeyond --game=/path/to/game.iso`.
 3. Run `./FroggerBeyond`.

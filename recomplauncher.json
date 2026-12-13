@@ -38,7 +38,8 @@
   ],
   "start": {
     "program": [
-      "FroggerBeyond.exe"
+      "FroggerBeyond.exe",
+      "FroggerBeyond"
     ],
     "args": [
       "--game={input:game}",
@@ -81,7 +82,7 @@
   "exit_codes": {
     "2": "It couldn't find your copy of the game. Pick it again on the game's page.",
     "3": "Your copy is another release of Frogger Beyond. This port needs the USA release.",
-    "4": "Your graphics card or its driver can't run the game's renderer. Update the driver, or try the Vulkan renderer in the settings.",
+    "4": "Your graphics card or its driver can't run the game's renderer. Update the driver, or on Windows try the Vulkan renderer in the settings.",
     "5": "The settings file couldn't be read. Open the saves and settings on the game's page and remove settings.toml to start fresh.",
     "6": "The graphics driver stopped or reset while playing. Start the game again."
   },
@@ -90,6 +91,12 @@
       "version": "10",
       "graphics": {
         "d3d12": "11_0"
+      }
+    },
+    "linux": {
+      "glibc": "2.38",
+      "graphics": {
+        "vulkan": "1.2"
       }
     }
   },
@@ -437,7 +444,7 @@
       "label": "Renderer",
       "group": "Graphics",
       "advanced": true,
-      "help": "Direct3D 12 is recommended and the one tested most. Changes apply the next time the game starts.",
+      "help": "Direct3D 12 is recommended and the one tested most. Changes apply the next time the game starts. On Linux the game always uses Vulkan.",
       "choices": [
         {
           "label": "Direct3D 12",
@@ -460,7 +467,7 @@
       "id": "hdr",
       "label": "HDR output",
       "group": "HDR",
-      "help": "Needs an HDR screen with Use HDR turned on in Windows.",
+      "help": "Needs an HDR screen with Use HDR turned on in Windows. Not available on Linux.",
       "choices": [
         {
           "label": "Off",
