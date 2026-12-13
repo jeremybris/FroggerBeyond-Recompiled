@@ -15,6 +15,7 @@ You need your own copy of the original Xbox game (USA release): its disc image (
 
 - **With RecompLauncher:** pick your copy when asked and press Play. The port's settings show on the game's page.
 - **Without it:** put your copy in the `assets` folder beside the exe and start `FroggerBeyond.exe`.
+- **On Linux:** put your copy in the `assets` folder beside the program and run `./FroggerBeyond`. See [linux/README.md](linux/README.md).
 
 Recomp settings are also in the game's own Options menu, under Recomp Settings, and in `settings.toml`.
 
@@ -53,6 +54,7 @@ Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 
 ## Known limits
 
+- The Linux build has been run on software Vulkan under WSL only: not yet on a real graphics card, a Steam Deck or with a controller. It has no HDR, upscalers or Direct3D renderer (see [linux/README.md](linux/README.md)).
 - Tested mostly in the menus and the tutorial level; later levels have had little testing.
 - Above 60 frames a second an effect other than the water ripples may still run differently.
 - HDR was checked by measurement, not on an HDR screen by eye.
@@ -62,7 +64,8 @@ Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 ### Minimum
 - **OS**
   - Windows 10 64-bit
-- **GPU** with support for Direct3D 12
+  - or 64-bit x86 Linux with glibc 2.38 or newer (Ubuntu 24.04, Debian 13, Fedora 40, SteamOS 3.6)
+- **GPU** with support for Direct3D 12 (Windows) or Vulkan (Linux)
 
 ## Building
 
@@ -78,11 +81,15 @@ Install Visual Studio 2022 with **Desktop development with C++**, **C++ Clang to
 ### 4. Build the Project
 Run `build.bat`. The first build recompiles the game and takes a while. The exe is written to `out\build\release`.
 
+### Linux
+See [linux/README.md](linux/README.md): `linux/build.sh` builds it with clang, CMake and Ninja.
+
 ## Repository layout
 
 - `src` - this port's own code: game fixes and hooks, the Options menu entry, widescreen.
 - `config` - the recompiler's input: function addresses, hand-found symbols and hooks. `make_config.sh` rebuilds `game.toml` from analysis files made from the game, which are not in this repository.
 - `sdk` - the Xbox XBE Recomp SDK (MIT), with this port's changes.
+- `linux` - the Linux build: the SDL window, sound and system code that stand in for the Windows parts.
 - `textures` - the port's own menu label art and the script that makes it.
 - `tools` - small scripts used while reverse engineering.
 - `recomplauncher.json` - what RecompLauncher needs to set the game up; `release.bat <version>` puts it in the release zip.

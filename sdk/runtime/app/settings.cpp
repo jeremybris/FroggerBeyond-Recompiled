@@ -126,6 +126,7 @@ void LogSettings() {
         if (!line.empty()) LOGR("  %s", line.c_str());
 }
 
+#ifdef _WIN32  // the screens: elsewhere the platform's own (the Linux build's platform_linux.cpp)
 namespace {
 
 // "\\.\DISPLAY2" as the setting names it: DISPLAY2
@@ -196,6 +197,7 @@ Mode Output() {
     if (s.width && s.height) return {s.width, s.height};
     return Desktop();
 }
+#endif
 
 bool Widescreen() {
     // asked per frame and per HUD quad: the desktop mode lookup only runs when the resolution setting changes

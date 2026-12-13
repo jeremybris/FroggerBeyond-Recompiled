@@ -6,7 +6,11 @@
 #define NOMINMAX
 #endif
 #include <windows.h>
+#ifdef _WIN32
 #include <dxgi1_6.h>  // S11: whether the window's screen shows HDR (as Direct3D 12 asks)
+#else
+#include "vk_window.h"  // the window's Vulkan surface where there is no Win32 (the Linux build's folder)
+#endif
 
 #include <algorithm>
 #include <atomic>
@@ -800,9 +804,14 @@ bool VkBackend::CreateInstance() {
     std::vector<VkExtensionProperties> ext(n);
     vkEnumerateInstanceExtensionProperties(nullptr, &n, ext.data());
     ext.resize(n);
-    for (const char* need : {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME})
-        if (!HasExtension(ext, need)) return Fail(std::string("the instance has no ") + need);
+#ifdef _WIN32
     std::vector<const char*> names = {VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_WIN32_SURFACE_EXTENSION_NAME};
+#else
+    std::vector<const char*> names = plat::VkSurfaceExtensions();  // what the window system's surfaces need
+    if (names.empty()) return Fail("the window has no Vulkan surface support");
+#endif
+    for (const char* need : names)
+        if (!HasExtension(ext, need)) return Fail(std::string("the instance has no ") + need);
     // S11: the HDR colour space (scRGB, EXTENDED_SRGB_LINEAR) is offered only with this extension
     colorspace_ext_ = HasExtension(ext, VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
     if (colorspace_ext_) names.push_back(VK_EXT_SWAPCHAIN_COLOR_SPACE_EXTENSION_NAME);
@@ -853,7 +862,10 @@ bool VkBackend::CreateInstance() {
     VkResult r = vkCreateInstance(&ci, nullptr, &instance_);
     if (r != VK_SUCCESS) return Fail("vkCreateInstance", r);
     LoadInstance(instance_);
-    if (!vkCreateWin32SurfaceKHR || !vkEnumeratePhysicalDevices || !vkGetDeviceProcAddr)
+#ifdef _WIN32
+    if (!vkCreateWin32SurfaceKHR) return Fail("the instance functions could not be loaded");
+#endif
+    if (!vkEnumeratePhysicalDevices || !vkGetDeviceProcAddr)
         return Fail("the instance functions could not be loaded");
     if (validate_ && vkCreateDebugUtilsMessengerEXT) {
         VkDebugUtilsMessengerCreateInfoEXT mi{VK_STRUCTURE_TYPE_DEBUG_UTILS_MESSENGER_CREATE_INFO_EXT};
@@ -882,6 +894,15 @@ VKAPI_ATTR VkBool32 VKAPI_CALL VkBackend::DebugMessage(VkDebugUtilsMessageSeveri
     return VK_FALSE;
 }
 
+#ifndef _WIN32
+bool VkBackend::CreateSurface() {
+    if (!app::Window()) return Fail("there is no game window");
+    if (!plat::VkCreateSurface(instance_, &surface_)) return Fail("the window's Vulkan surface could not be made");
+    return true;
+}
+// HDR output is not offered here
+bool VkBackend::HdrScreen(HWND, float&) { return false; }
+#else
 bool VkBackend::CreateSurface() {
     VkWin32SurfaceCreateInfoKHR ci{VK_STRUCTURE_TYPE_WIN32_SURFACE_CREATE_INFO_KHR};
     ci.hinstance = ::GetModuleHandleW(nullptr);
@@ -891,6 +912,7 @@ bool VkBackend::CreateSurface() {
     if (r != VK_SUCCESS) return Fail("vkCreateWin32SurfaceKHR", r);
     return true;
 }
+#endif
 
 bool VkBackend::PickDevice() {
     uint32_t n = 0;
@@ -1085,6 +1107,7 @@ bool VkBackend::CreateDevice() {
     return true;
 }
 
+#ifdef _WIN32
 // the window's screen shows HDR (Windows HDR on): max_nits its peak brightness (Direct3D 12's HdrScreen, through DXGI)
 bool VkBackend::HdrScreen(HWND hwnd, float& max_nits) {
     HMONITOR mon = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
@@ -1116,6 +1139,7 @@ bool VkBackend::HdrScreen(HWND hwnd, float& max_nits) {
     f->Release();
     return hdr;
 }
+#endif
 
 bool VkBackend::CreateSwapchain() {
     VkSurfaceCapabilitiesKHR caps{};

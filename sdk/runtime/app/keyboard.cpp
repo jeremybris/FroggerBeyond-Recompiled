@@ -118,6 +118,19 @@ void Latch(uint32_t vk) {
 }
 
 void Mouse(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
+#ifndef _WIN32
+    // the window's own relative motion, counted by the platform's event loop
+    if (msg == WM_MOUSEMOVE) {
+        int dx = 0, dy = 0;
+        plat::TakeMouseMotion(dx, dy);
+        g_mouse_dx += dx;
+        g_mouse_dy += dy;
+    } else if (msg == WM_MOUSEWHEEL) {
+        g_wheel += GET_WHEEL_DELTA_WPARAM(wp);
+    }
+    (void)hwnd;
+    (void)lp;
+#else
     static bool registered = false;
     if (!registered && hwnd) {
         RAWINPUTDEVICE d{0x01, 0x02, 0, static_cast<HWND>(hwnd)};  // generic desktop, mouse; no RIDEV_NOLEGACY
@@ -135,6 +148,7 @@ void Mouse(void* hwnd, uint32_t msg, uintptr_t wp, intptr_t lp) {
         g_wheel += GET_WHEEL_DELTA_WPARAM(wp);   // raw: a smooth wheel's small steps add up to a notch (Merge)
     }
     (void)wp;
+#endif
 }
 
 void Swallow() {
@@ -149,12 +163,16 @@ bool Claims(int port) {
 }
 
 bool Over() {
+#ifndef _WIN32
+    return plat::MouseOverWindow();
+#else
     HWND w = static_cast<HWND>(app::Window());
     if (!w || GetForegroundWindow() != w) return false;
     POINT p;
     RECT r;
     if (!GetCursorPos(&p) || !ScreenToClient(w, &p) || !GetClientRect(w, &r)) return false;
     return p.x >= r.left && p.x < r.right && p.y >= r.top && p.y < r.bottom;
+#endif
 }
 
 // input::Poll, after the game's own changes to the pad (kGame.pad): the keys go on top, so a layout made for the
