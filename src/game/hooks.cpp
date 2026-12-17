@@ -34,11 +34,15 @@ void Frogger_ApplyFpsCap() {
     d3d::g_swap_blanks = f == 60 ? 1 : f == 30 ? 2 : 0;
     app::Get().fps_cap = (f == 60 || f == 30) ? 0 : f;
 }
+void Frogger_ApplyLanguage();  // src/common/language.cpp
+void Frogger_LanguageInit();
 void Frogger_SettingChanged(const cfg::Desc& d) {
     (void)d;
     Frogger_ApplyFpsCap();
+    Frogger_ApplyLanguage();
 }
 void Frogger_Init() {
+    Frogger_LanguageInit();
     Frogger_ApplyFpsCap();
     Frogger_WidescreenInit();
 }

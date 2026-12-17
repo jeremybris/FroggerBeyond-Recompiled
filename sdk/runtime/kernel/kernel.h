@@ -279,4 +279,8 @@ const char* OrdinalName(uint32_t ordinal);  // public name, "?" past the table
 extern uint32_t g_tick_count_va;
 extern uint32_t g_launch_data_page_va;
 
+// the language the console's dashboard is set to, as games read it (XGetLanguage: XC_LANGUAGE): 1 English (as it
+// starts), 2 Japanese, 3 German, 4 French, 5 Spanish, 6 Italian, 7 Korean, 8 Chinese, 9 Portuguese
+void SetConsoleLanguage(uint32_t language);
+
 }  // namespace kernel

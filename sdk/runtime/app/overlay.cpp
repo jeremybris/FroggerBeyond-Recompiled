@@ -188,6 +188,8 @@ bool Control(const cfg::Desc& d, bool label) {
                 } else if (d.value) {
                     uint32_t want = numbers ? uint32_t(std::atoi(d.choices[i])) : uint32_t(i);
                     if (*d.value == want) cur = int(i);
+                } else if (d.text) {   // the word itself is kept
+                    if (*d.text == d.choices[i]) cur = int(i);
                 }
             }
             auto label = [&](int i) { return size_t(i) < d.labels.size() ? d.labels[size_t(i)] : d.choices[size_t(i)]; };
@@ -195,7 +197,7 @@ bool Control(const cfg::Desc& d, bool label) {
             ImDrawList* row_dl = ImGui::GetWindowDrawList();
             const ImVec2 mn = ImGui::GetCursorScreenPos();
             const ImVec2 mx(mn.x + ImGui::CalcItemWidth(), mn.y + ImGui::GetFrameHeight());
-            const bool open = ImGui::BeginCombo("##v", cur >= 0 ? label(cur) : "", label_only ? 0 : ImGuiComboFlags_NoArrowButton);
+            const bool open = ImGui::BeginCombo("##v", cur >= 0 ? label(cur) : d.text ? d.text->c_str() : "", label_only ? 0 : ImGuiComboFlags_NoArrowButton);
             g_ctrl_open = open;
             if (!label_only) {   // the menu's own arrow: a small gold chevron at the right end
                 float h = mx.y - mn.y, cx = mx.x - h * 0.5f, cy = (mn.y + mx.y) * 0.5f, r = h * 0.16f;
@@ -209,6 +211,7 @@ bool Control(const cfg::Desc& d, bool label) {
                     if (ImGui::Selectable(label(i), i == cur) && i != cur) {
                         if (d.flag) *d.flag = i != 0;
                         else if (d.value) *d.value = numbers ? uint32_t(std::atoi(d.choices[size_t(i)])) : uint32_t(i);
+                        else if (d.text) *d.text = d.choices[size_t(i)];
                         changed = true;
                     }
                     if (i == cur) ImGui::SetItemDefaultFocus();

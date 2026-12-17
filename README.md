@@ -48,6 +48,7 @@ Supports Xbox, PlayStation and Switch controllers, with hot plugging and rumble.
 - **Recomp Settings** page in the game's Options menu, styled after the game's own menus. Its **Default** button puts every setting in that menu back to how it was on a first install, after asking.
 - **Exit** on the main menu quits the game after its own "Are you sure?" question. In a level, Pause > Quit has a third answer, **Quit to Desktop**, beside the game's own Yes (back to the main menu) and No.
 - **Skip opening cutscene** option.
+- **Language** in the Recomp Settings menu, standing in for the Xbox dashboard's language setting: English, Chinese, Hindi, Spanish, French, Arabic, Bengali, Portuguese, Russian and Urdu. The first start picks your computer's language; after that only you change it. This USA release never asks the console for its language and has English text only, so for now every choice plays in English: the others are placeholders for a language pack.
 
 ### Miscellaneous
 - **Boot Splash** - Place a `splash.png` (or `.bmp`) beside the exe to display a splash screen at launch.
